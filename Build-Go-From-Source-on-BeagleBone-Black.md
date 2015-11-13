@@ -1,4 +1,6 @@
-# Hardware and Software
+# Overview
+
+## Hardware and Software
 
 Hardware: BeagleBone Black
 
@@ -6,7 +8,7 @@ TI Processor SDK linux 2.00, factory image, sd card boot.
 
 Go version: 1.5.1 official source tar ball.
 
-# Why
+## Why
 
 The official guide is generally good.
 
@@ -16,9 +18,11 @@ But there are some issues to be cleared on BBB build.
 
 I didn't find a way to build Go toolchain and runtime (not Go app) from source by cross-compiling.
 
-# Reference
+## Reference
 
 http://dave.cheney.net/2015/09/04/building-go-1-5-on-the-raspberry-pi
+
+# Issues
 
 # no space
 
