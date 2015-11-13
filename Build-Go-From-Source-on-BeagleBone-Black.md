@@ -18,29 +18,41 @@ But there are some issues to be cleared on BBB build.
 
 I didn't find a way to build Go toolchain and runtime (not Go app) from source by cross-compiling.
 
-## Reference
+## References
+
+Dave Cheney's guide on building go 1.5 on raspberry pi.
 
 http://dave.cheney.net/2015/09/04/building-go-1-5-on-the-raspberry-pi
 
 # Issues
 
-# no space
+## no space
 
-Go build use /tmp as build folder. It is possible that either file block or inode space is not enough.
+Go uses /tmp as build folder. It is possible that either file block or inode space is not enough.
 
 I hooked an 2T usb external hard drive to BBB and link /tmp to there.
 
-# libc.a not found
+## libc.a not found
 
 TI Processor SDK has no libc.a in /lib folder.
 
-# go/doc/articles/wiki/test.bash
+## failed test 1
 
-bypass this test.
+go/doc/articles/wiki/test.bash
 
-# go/src/cmd/dist/test.go
+workaround: bypass this test.
 
-runtime test fail. default timeout is 300 and timeScale is 2, change this value to 5.
+## failed test 2
+ 
+runtime test
 
-an (better) alternative way is set GO_TEST_TIMEOUT_SCALE to 3 or more.
+solution1: 
+
+`go/src/cmd/dist/test.go`
+
+default timeout is 300 and `timeoutScale` is 2, that is 600s. change `timeoutScale` to 3 or more.
+
+an (better) alternative way is set GO_TEST_TIMEOUT_SCALE to 3 or more, as pointed out in Dave Cheney's article.
+
+# How
 
