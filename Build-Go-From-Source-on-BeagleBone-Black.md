@@ -1,6 +1,12 @@
 The official guide is generally good.
 
-There are some issues to be cleared on BBB build. 
+https://golang.org/doc/install/source
+
+But there are some issues to be cleared on BBB build.
+
+# Why
+
+I didn't find a way to build Go toolchain and runtime (not Go app) from source by cross-compiling. This m
 
 # no space
 
