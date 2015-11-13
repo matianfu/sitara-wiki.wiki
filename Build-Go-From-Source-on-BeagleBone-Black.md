@@ -6,6 +6,10 @@ Hardware: BeagleBone Black
 
 TI Processor SDK linux 2.00, factory image, sd card boot.
 
+It is possible to use debian on BBB. I have tried it yet. 
+
+http://elinux.org/BeagleBoardDebian
+
 Go version: 1.5.1 official source tar ball.
 
 ## Why
@@ -55,4 +59,3 @@ default timeout is 300 and `timeoutScale` is 2, that is 600s. change `timeoutSca
 an (better) alternative way is set GO_TEST_TIMEOUT_SCALE to 3 or more, as pointed out in Dave Cheney's article.
 
 # How
-
