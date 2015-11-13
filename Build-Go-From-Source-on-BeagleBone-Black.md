@@ -2,6 +2,18 @@ The official guide is generally good.
 
 There are some issues to be cleared on BBB build. 
 
-cmd/dist/test.go
+# no space
+
+Go build use /tmp as build folder. It is possible that either file block or inode space is not enough.
+
+I hooked an 2T usb external hard drive to BBB and link /tmp to there.
+
+# libc.a not found
+
+# go/doc/articles/wiki/test.bash
+
+bypass this test.
+
+# go/src/cmd/dist/test.go
 
 runtime test fail. default timeout is 300 and timeScale is 2, change this value to 5.
