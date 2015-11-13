@@ -4,6 +4,10 @@ https://golang.org/doc/install/source
 
 But there are some issues to be cleared on BBB build.
 
+# Reference
+
+http://dave.cheney.net/2015/09/04/building-go-1-5-on-the-raspberry-pi
+
 # Why
 
 I didn't find a way to build Go toolchain and runtime (not Go app) from source by cross-compiling. This m
