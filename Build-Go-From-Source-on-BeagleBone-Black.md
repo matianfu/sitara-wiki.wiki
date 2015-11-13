@@ -42,6 +42,13 @@ TI Processor SDK has no libc.a in /lib folder.
 
 ## 2.3 failed test 1
 
+```
+##### ../doc/articles/wiki
+port not available within 5 seconds
+./test.bash: line 15: kill: (15343) - No such process
+2015/10/09 04:36:59 Failed: exit status 1
+```
+
 go/doc/articles/wiki/test.bash
 
 workaround: bypass this test.
