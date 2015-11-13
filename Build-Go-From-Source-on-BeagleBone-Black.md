@@ -66,3 +66,9 @@ default timeout is 300 and `timeoutScale` is 2, that is 600s. change `timeoutSca
 an (better) alternative way is set GO_TEST_TIMEOUT_SCALE to 3 or more, as pointed out in Dave Cheney's article.
 
 # 3 How
+
+tar xvzf xxx
+
+tar xvf xxx
+
+env GOROOT_FINAL=/tmp/final GOROOT_BOOTSTRAP=/tmp/go-linux-arm-bootstrap GOARM=7 GO_TEST_TIMEOUT_SCALE=5 ./all.bash
