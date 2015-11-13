@@ -20,6 +20,8 @@ I hooked an 2T usb external hard drive to BBB and link /tmp to there.
 
 # libc.a not found
 
+TI Processor SDK has no libc.a in /lib folder.
+
 # go/doc/articles/wiki/test.bash
 
 bypass this test.
@@ -27,3 +29,6 @@ bypass this test.
 # go/src/cmd/dist/test.go
 
 runtime test fail. default timeout is 300 and timeScale is 2, change this value to 5.
+
+an (better) alternative way is set GO_TEST_TIMEOUT_SCALE to 3 or more.
+
