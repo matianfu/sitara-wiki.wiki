@@ -60,8 +60,83 @@ Third, setup script generate a `setupBoard.minicom` script file. This file is pr
 
 Fourth, minicom script requires `expect`, you need to install this package before running setup script.
 
+My `setupBoard.minicom` looks like this:
 
+```
+timeout 300
+verbose on
+expect {
+    "stop autoboot:"
+}
+send " "
 
+expect {
+    "U-Boot#"
+}
+send "env default -f -a"
+
+expect {
+    "U-Boot#"
+}
+send "saveenv"
+
+expect {
+    "U-Boot#"
+}
+send "reset"
+
+expect {
+    "stop autoboot:"
+}
+send " "
+
+expect {
+    "U-Boot#"
+}
+send "setenv serverip 192.168.1.111"
+
+expect {
+    "U-Boot#"
+}
+send setenv rootpath '/home/ma/ti-02.00.00.00/targetNFS'
+
+expect {
+    "U-Boot#"
+}
+send "setenv bootfile zImage-am335x-evm.bin"
+
+expect {
+    "U-Boot#"
+}
+send "setenv ip_method dhcp"
+
+expect {
+    "U-Boot#"
+}
+send "setenv nfsopts 'nolock,v3,tcp,rsize=4096,wsize=4096'"
+
+expect {
+    "U-Boot#"
+}
+send "setenv getuenv 'if mmc rescan; then if run loadbootenv; then run importbootenv; fi; fi;'"
+
+expect {
+    "U-Boot#"
+}
+send setenv bootcmd 'run findfdt; run getuenv; setenv autoload no;dhcp ;tftp ${loadaddr} zImage-am335x-evm.bin; tftp ${fdtaddr} ${fdtfile}; run netargs; bootz ${loadaddr} - ${fdtaddr}'
+
+expect {
+    "U-Boot#"
+}
+send "saveenv"
+
+expect {
+    "U-Boot#"
+}
+send "boot"
+
+! killall -s SIGHUP minicom
+```
 
 
 
