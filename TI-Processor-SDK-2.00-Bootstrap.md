@@ -138,5 +138,16 @@ send "boot"
 ! killall -s SIGHUP minicom
 ```
 
+If you don't have FTDI cable, you can use this file as template. Modify it according to your system environment, and manually run:
 
+`minicom -S setupBoard.minicom`
 
+# FTDI cable
+
+It is surprising that FT232R FTDI cable is not recognized by Ubuntu. The reason is driver is not loaded.
+
+Load driver before you plugging the cable to PC.
+
+```
+sudo modprobe ftdi_sio
+```
